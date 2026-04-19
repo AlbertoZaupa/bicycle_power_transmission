@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-speed rear cassette drivetrain</title>
+  <desc id="desc">A bicycle drivetrain with one front chainring and a rear cassette, showing selected and alternative chain positions.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbfa"/>
+      <stop offset="1" stop-color="#edf4f7"/>
+    </linearGradient>
+    <filter id="shadow" x="-18%" y="-18%" width="136%" height="136%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#203331" flood-opacity=".12"/>
+    </filter>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#bd3e35"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1f7184"/>
+    </marker>
+    <style>
+      .frame { fill: none; stroke: #223231; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+      .spoke { stroke: #8ea29c; stroke-width: 2; stroke-linecap: round; }
+      .label { font: 700 18px Inter, Arial, sans-serif; fill: #172827; }
+      .note { font: 15px Inter, Arial, sans-serif; fill: #526661; }
+      .leader-red { fill: none; stroke: #bd3e35; stroke-width: 2.5; stroke-linecap: round; marker-end: url(#arrowRed); }
+      .leader-blue { fill: none; stroke: #1f7184; stroke-width: 2.5; stroke-linecap: round; marker-end: url(#arrowBlue); }
+    </style>
+  </defs>
+
+  <rect width="1100" height="620" rx="24" fill="url(#bg)"/>
+  <path d="M90 520 C230 486 361 492 505 516 C664 543 830 532 1010 486" fill="none" stroke="#d6e8e3" stroke-width="17" stroke-linecap="round"/>
+
+  <g font-family="Inter, Arial, sans-serif" fill="#172827">
+    <text x="72" y="78" font-size="34" font-weight="700">Multiple rear gears</text>
+    <text x="72" y="116" font-size="20" fill="#425551">The rear cassette offers several radii, so the same bicycle can use different ratios.</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <g id="wheels">
+      <circle cx="294" cy="428" r="136" fill="#fbfdfb" stroke="#223231" stroke-width="12"/>
+      <circle cx="294" cy="428" r="112" fill="none" stroke="#d7e4df" stroke-width="4"/>
+      <circle cx="806" cy="428" r="136" fill="#fbfdfb" stroke="#223231" stroke-width="12"/>
+      <circle cx="806" cy="428" r="112" fill="none" stroke="#d7e4df" stroke-width="4"/>
+      <path class="spoke" d="M294 428 L294 294 M294 428 L391 333 M294 428 L428 428 M294 428 L389 525 M294 428 L294 562 M294 428 L199 525 M294 428 L160 428 M294 428 L199 333"/>
+      <path class="spoke" d="M806 428 L806 294 M806 428 L903 333 M806 428 L940 428 M806 428 L901 525 M806 428 L806 562 M806 428 L711 525 M806 428 L672 428 M806 428 L711 333"/>
+      <circle cx="294" cy="428" r="6" fill="#223231"/>
+      <circle cx="806" cy="428" r="6" fill="#223231"/>
+    </g>
+
+    <g id="frame">
+      <path class="frame" d="M294 428 L470 250 L646 428 L294 428"/>
+      <path class="frame" d="M470 250 L806 428 L646 428"/>
+      <path class="frame" d="M470 250 L534 170"/>
+      <path class="frame" d="M504 158 L610 158"/>
+      <path class="frame" d="M646 428 L664 304 L726 286"/>
+      <path class="frame" d="M616 304 L702 304"/>
+    </g>
+
+    <g id="drivetrain">
+      <circle cx="646" cy="428" r="60" fill="#fbfdfb" stroke="#bd3e35" stroke-width="9"/>
+
+      <g fill="#fbfdfb" stroke="#1f7184" stroke-width="6">
+        <circle cx="790" cy="428" r="54"/>
+        <circle cx="798" cy="428" r="45"/>
+        <circle cx="806" cy="428" r="36"/>
+        <circle cx="814" cy="428" r="28"/>
+        <circle cx="822" cy="428" r="20"/>
+      </g>
+
+      <path d="M646 368 L822 408 M646 488 L822 448" fill="none" stroke="#172827" stroke-width="8" stroke-linecap="round"/>
+      <path d="M646 373 L790 374 M646 483 L790 482" fill="none" stroke="#172827" stroke-width="5" stroke-linecap="round" opacity=".23"/>
+      <path d="M646 378 L798 386 M646 478 L798 470" fill="none" stroke="#172827" stroke-width="5" stroke-linecap="round" opacity=".18"/>
+
+      <circle cx="646" cy="428" r="8" fill="#172827"/>
+      <circle cx="806" cy="428" r="6" fill="#172827"/>
+      <path d="M668 454 C718 493 769 504 829 486" fill="none" stroke="#172827" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="848" cy="486" r="18" fill="#fbfdfb" stroke="#172827" stroke-width="6"/>
+      <circle cx="816" cy="540" r="18" fill="#fbfdfb" stroke="#172827" stroke-width="6"/>
+      <path d="M848 486 L816 540" stroke="#172827" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g font-family="Inter, Arial, sans-serif">
+    <g>
+      <rect x="548" y="150" width="196" height="58" rx="8" fill="#ffffff" stroke="#c9d9d2"/>
+      <text x="566" y="175" class="label">front chainring</text>
+      <text x="566" y="197" class="note">held constant here</text>
+      <path d="M642 208 C636 260 638 317 642 368" class="leader-red"/>
+    </g>
+
+    <g>
+      <rect x="826" y="212" width="206" height="66" rx="8" fill="#ffffff" stroke="#c9d9d2"/>
+      <text x="844" y="238" class="label">small rear sprocket</text>
+      <text x="844" y="260" class="note">harder gear, larger η</text>
+      <path d="M860 278 C849 320 833 367 823 408" class="leader-red"/>
+    </g>
+
+    <g>
+      <rect x="842" y="508" width="196" height="66" rx="8" fill="#ffffff" stroke="#c9d9d2"/>
+      <text x="860" y="534" class="label">large rear sprocket</text>
+      <text x="860" y="556" class="note">easier gear, smaller η</text>
+      <path d="M842 525 C815 506 801 487 790 482" class="leader-blue"/>
+    </g>
+
+    <g>
+      <rect x="394" y="520" width="206" height="54" rx="8" fill="#172827"/>
+      <text x="414" y="553" font-size="19" font-weight="700" fill="#ffffff">chosen Rr sets ratio</text>
+    </g>
+  </g>
+</svg>

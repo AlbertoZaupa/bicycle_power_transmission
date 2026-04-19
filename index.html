@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gear Ratios and Power Transmission in Bicycles</title>
+  <style>
+    :root {
+      --ink: #172827;
+      --muted: #526661;
+      --paper: #f7fbfa;
+      --band: #edf5f3;
+      --line: #c8d8d6;
+      --red: #bd3e35;
+      --teal: #1f7184;
+      --green: #4f7f5a;
+      --gold: #b08a2a;
+      --white: #ffffff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, #f7fbfa 0%, #ffffff 45%, #edf5f3 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    .hero {
+      min-height: 60vh;
+      display: grid;
+      place-items: center;
+      padding: 56px 24px 42px;
+      background:
+        linear-gradient(110deg, rgba(247, 251, 250, .99) 0%, rgba(247, 251, 250, .96) 51%, rgba(237, 245, 243, .78) 100%),
+        url("assets/parameters.svg") calc(100% + 300px) center / 980px auto no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner,
+    .section-inner {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--red);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.08;
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: 4.6rem;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      max-width: 700px;
+      font-size: 2.45rem;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 1.34rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--muted);
+      overflow-wrap: break-word;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 22px;
+      font-size: 1.2rem;
+      color: #344743;
+    }
+
+    .quick-equation {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 34px;
+      padding: 14px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .88);
+      box-shadow: 0 14px 38px rgba(23, 40, 39, .08);
+      font-size: 1.24rem;
+      font-weight: 800;
+      white-space: normal;
+    }
+
+    section {
+      padding: 74px 24px;
+    }
+
+    section:nth-of-type(even) {
+      background: var(--band);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, 1.05fr);
+      gap: 52px;
+      align-items: center;
+    }
+
+    .copy > * + * {
+      margin-top: 14px;
+    }
+
+    .figure {
+      margin: 0;
+    }
+
+    .figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 48px rgba(23, 40, 39, .1);
+      background: #f8fbfa;
+    }
+
+    figcaption {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .equation-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .tile,
+    .derivation,
+    .callout {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .86);
+      box-shadow: 0 12px 34px rgba(23, 40, 39, .06);
+    }
+
+    .tile {
+      padding: 22px;
+      min-height: 150px;
+    }
+
+    .tile strong {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    .math {
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18em;
+      font-weight: 700;
+    }
+
+    .derivation {
+      margin-top: 32px;
+      padding: 26px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .step {
+      border-left: 5px solid var(--teal);
+      padding: 2px 0 2px 16px;
+      min-height: 112px;
+    }
+
+    .step:nth-child(2) {
+      border-color: var(--red);
+    }
+
+    .step:nth-child(3) {
+      border-color: var(--green);
+    }
+
+    .step:nth-child(4) {
+      border-color: var(--gold);
+    }
+
+    .step b {
+      display: block;
+      margin-bottom: 8px;
+      font-size: .92rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      letter-spacing: 0;
+    }
+
+    .derivation-text {
+      margin-top: 16px;
+      max-width: 920px;
+    }
+
+    .formula-stack {
+      display: grid;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .formula-line {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.75);
+    }
+
+    .formula-line p {
+      margin-top: 6px;
+      font-size: .98rem;
+    }
+
+    .callout {
+      padding: 28px;
+      margin-top: 30px;
+      border-left: 8px solid var(--red);
+    }
+
+    .callout p {
+      color: #344743;
+      font-size: 1.24rem;
+      font-weight: 650;
+    }
+
+    .parameter-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .parameter-list div {
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255,255,255,.64);
+      color: var(--muted);
+    }
+
+    .parameter-list b {
+      color: var(--ink);
+    }
+
+    .wide-figure {
+      margin-top: 42px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .summary-card {
+      padding: 26px;
+      border-radius: 8px;
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .summary-card p {
+      margin-top: 10px;
+    }
+
+    footer {
+      padding: 34px 24px 48px;
+      color: var(--muted);
+      text-align: center;
+      background: #172827;
+    }
+
+    footer p {
+      color: #d6e3dd;
+      font-size: .95rem;
+    }
+
+    footer .math {
+      color: #d6e3dd;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        min-height: 52vh;
+        align-items: center;
+        background:
+          linear-gradient(180deg, rgba(247, 251, 250, .99) 0%, rgba(237, 245, 243, .94) 100%);
+      }
+
+      h1 {
+        font-size: 3.15rem;
+      }
+
+      h2 {
+        font-size: 2rem;
+      }
+
+      h3 {
+        font-size: 1.22rem;
+      }
+
+      p,
+      .lead {
+        font-size: 1.03rem;
+      }
+
+      .split,
+      .equation-row,
+      .steps,
+      .summary-grid,
+      .parameter-list {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 50px 18px;
+      }
+
+      .quick-equation {
+        align-items: flex-start;
+        flex-direction: column;
+        font-size: 1.12rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        min-height: auto;
+        padding: 44px 18px 34px;
+      }
+
+      h1 {
+        font-size: 2.35rem;
+      }
+
+      h2 {
+        font-size: 1.62rem;
+      }
+
+      .quick-equation {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Bicycle power-transmission model</p>
+        <h1>Gear Ratios in Bicycle Powertrains</h1>
+        <p class="lead">A bicycle transfers rider power from the pedals to the rear wheel through gears linked by a chain. The model below keeps the mechanics idealized, but it captures the basic intuition: gear choice trades pedalling speed against required torque.</p>
+        <div class="quick-equation"><span>Core result</span><span class="math">v = &omega;<sub>p</sub> R<sub>w</sub> &eta;</span></div>
+        <p class="lead">This result states that at fixed riding speed, a higher gear ratio between the front and rear gears means the rider can pedal more slowly.</p>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-inner split">
+        <div class="copy">
+          <p class="eyebrow">One fixed ratio</p>
+          <h2>One ratio locks cadence to speed.</h2>
+          <p>With one front gear and one rear gear, the rider cannot modulate pedalling frequency independently of riding speed. That matters because human muscles work efficiently only over a limited cadence range.</p>
+          <p>At low speed the gear may feel too heavy; at high speed the rider may spin too quickly. The mechanism is simple, but the operating point is locked.</p>
+        </div>
+        <figure class="figure">
+          <img src="assets/single-speed.svg" alt="Single gear bicycle drivetrain diagram">
+          <figcaption>A single-speed drivetrain fixes the relationship between pedal rotation and wheel rotation.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner split">
+        <figure class="figure">
+          <img src="assets/multi-speed.svg" alt="Bicycle drivetrain with multiple rear sprockets">
+          <figcaption>A rear cassette gives several possible rear radii while the front chainring can stay unchanged.</figcaption>
+        </figure>
+        <div class="copy">
+          <p class="eyebrow">Selectable ratio</p>
+          <h2>Multiple gears tune cadence.</h2>
+          <p>Higher-end bicycles place several sprockets at the rear wheel, and sometimes several at the pedals. Moving the chain changes the mechanical ratio between the front and rear gears.</p>
+          <p>For a fixed road speed, selecting a smaller rear sprocket raises the gear ratio and lowers the required pedalling frequency. Selecting a larger rear sprocket does the opposite.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="copy">
+          <p class="eyebrow">Definitions</p>
+          <h2>The gear ratio matters most.</h2>
+          <p>The gear ratio <span class="math">&eta;</span> is approximately the front gear radius divided by the rear gear radius. Equivalently, it is the number of front teeth divided by the number of rear teeth.</p>
+        </div>
+        <div class="equation-row">
+          <div class="tile">
+            <strong>Gear ratio</strong>
+            <span class="math">&eta; = R<sub>p</sub> / R<sub>r</sub></span>
+            <p>Large front gear and small rear gear means a larger ratio.</p>
+          </div>
+          <div class="tile">
+            <strong>Angular speed link</strong>
+            <span class="math">&omega;<sub>r</sub> = &eta;&omega;<sub>p</sub></span>
+            <p>The rear gear spins faster than the pedals when the ratio is high.</p>
+          </div>
+          <div class="tile">
+            <strong>Road speed</strong>
+            <span class="math">v = &omega;<sub>p</sub> R<sub>w</sub> &eta;</span>
+            <p>At fixed speed, increasing the ratio decreases the needed pedal speed.</p>
+          </div>
+        </div>
+        <figure class="figure wide-figure">
+          <img src="assets/parameters.svg" alt="Diagram of drivetrain parameters including chain speed, angular speeds, and radii">
+          <figcaption>The variables used in the model: chain velocity, gear radii, wheel radius, and angular velocities.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner split">
+        <div class="copy">
+          <p class="eyebrow">Chain constraint</p>
+          <h2>The chain fixes tangential speed.</h2>
+          <p>Because the chain keeps the same shape as it moves around both gears, the chain cannot slide past one gear faster than it slides past the other.</p>
+          <p>That shared chain speed is the coupling constraint. It is what turns a choice of front and rear gear radii into a direct relationship between pedalling cadence and road speed.</p>
+        </div>
+        <figure class="figure">
+          <img src="assets/chain-velocity.svg" alt="Chain loop diagram showing equal chain velocity at front and rear">
+          <figcaption>The same chain speed appears at the front and rear tangent points.</figcaption>
+        </figure>
+      </div>
+      <div class="section-inner derivation">
+        <h3>Velocity derivation</h3>
+        <p class="derivation-text">The chain is the coupling constraint: the same chain segment cannot have two different tangential speeds. Applying <span class="math">v = &omega;r</span> at the two gears gives the angular-speed relation first; only after that do we use the rear wheel radius to obtain road speed.</p>
+        <div class="formula-stack">
+          <div class="formula-line">
+            <span class="math">v<sub>c</sub> = &omega;<sub>p</sub>R<sub>p</sub></span>
+            <p>At the front gear, chain speed is pedal angular speed times front gear radius.</p>
+          </div>
+          <div class="formula-line">
+            <span class="math">v<sub>c</sub> = &omega;<sub>r</sub>R<sub>r</sub> &nbsp; &rArr; &nbsp; &omega;<sub>r</sub> = &omega;<sub>p</sub>R<sub>p</sub>/R<sub>r</sub></span>
+            <p>Equating the two expressions for <span class="math">v<sub>c</sub></span> links front and rear angular velocities.</p>
+          </div>
+          <div class="formula-line">
+            <span class="math">&eta; = R<sub>p</sub>/R<sub>r</sub> &nbsp; &rArr; &nbsp; &omega;<sub>r</sub> = &eta;&omega;<sub>p</sub></span>
+            <p>The gear ratio is just the radius ratio, so it multiplies rear gear speed relative to pedal speed.</p>
+          </div>
+          <div class="formula-line">
+            <span class="math">&omega;<sub>w</sub> = &omega;<sub>r</sub>, &nbsp; v = &omega;<sub>w</sub>R<sub>w</sub> &nbsp; &rArr; &nbsp; v = &omega;<sub>p</sub>R<sub>w</sub>&eta;</span>
+            <p>The rear gear and rear wheel share an axis, so their angular speeds are the same.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="copy">
+          <p class="eyebrow">Force generation</p>
+          <h2>Harder gears ask for torque.</h2>
+          <p>Riding intuition says that a harder gear requires a stronger push on the pedals, even at the same speed. The reason is that the gear ratio does opposite things to speed and torque.</p>
+          <p>A high ratio lets the rear gear turn faster for each pedal rotation, but the power balance means the rider must supply proportionally more pedal torque to produce the same wheel-level effect.</p>
+        </div>
+        <div class="derivation">
+          <h3>Power and torque derivation</h3>
+          <p class="derivation-text">For an ideal chain, no power is lost between the pedal gear and the rear gear. The ratio that increases rear angular speed therefore reduces rear torque relative to pedal torque.</p>
+          <div class="formula-stack">
+            <div class="formula-line">
+              <span class="math">P<sub>r</sub> = P<sub>p</sub></span>
+              <p>Assume ideal power transmission from pedals to rear gear.</p>
+            </div>
+            <div class="formula-line">
+              <span class="math">&tau;<sub>r</sub>&omega;<sub>r</sub> = &tau;<sub>p</sub>&omega;<sub>p</sub></span>
+              <p>Use <span class="math">P = &tau;&omega;</span> at each gear.</p>
+            </div>
+            <div class="formula-line">
+              <span class="math">&omega;<sub>r</sub> = &eta;&omega;<sub>p</sub> &nbsp; &rArr; &nbsp; &eta;&tau;<sub>r</sub> = &tau;<sub>p</sub></span>
+              <p>The gear ratio has the opposite role for torque compared with rotational velocity.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="copy">
+          <p class="eyebrow">Fixed-speed riding</p>
+          <h2>Steady speed sets wheel torque.</h2>
+          <p>At steady speed, the rear wheel is not accelerating. The rider's torque at the wheel is therefore used to balance the speed-dependent resistance in the model.</p>
+          <p>Once the wheel torque is fixed by the riding speed, the gear ratio determines how much of that load the rider feels back at the pedals.</p>
+        </div>
+        <div class="derivation">
+          <h3>Fixed-speed torque derivation</h3>
+          <div class="formula-stack">
+            <div class="formula-line">
+              <span class="math">a = T - &beta;v</span>
+              <p>A simple longitudinal model balances rider thrust against speed-proportional resistance.</p>
+            </div>
+            <div class="formula-line">
+              <span class="math">&alpha; = &tau;<sub>r</sub> - &mu;&omega;<sub>w</sub></span>
+              <p>The wheel-level rotational analogue balances drive torque against resistive torque.</p>
+            </div>
+            <div class="formula-line">
+              <span class="math">&alpha; = 0 &nbsp; &rArr; &nbsp; &tau;<sub>r</sub> = &mu;&omega;<sub>w</sub> = v&mu;/R<sub>w</sub></span>
+              <p>At fixed speed, wheel torque exactly compensates resistance.</p>
+            </div>
+            <div class="formula-line">
+              <span class="math">&tau;<sub>p</sub> = &eta;&tau;<sub>r</sub> &nbsp; &rArr; &nbsp; &tau;<sub>p</sub> = &eta;v&mu;/R<sub>w</sub></span>
+              <p>Substituting the gear torque relation gives the required pedal torque.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout">
+          <p><span class="math">&tau;<sub>p</sub> = &eta;v&mu;/R<sub>w</sub></span>. A larger gear ratio lets the rider pedal slower, but the pedal torque needed to hold the same speed grows in direct proportion.</p>
+        </div>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>Easy gear</h3>
+            <p>Smaller <span class="math">&eta;</span>: faster pedalling for a given road speed, but less pedal torque required. This is useful when acceleration or climbing demands force control.</p>
+          </div>
+          <div class="summary-card">
+            <h3>Hard gear</h3>
+            <p>Larger <span class="math">&eta;</span>: slower pedalling for a given road speed, but more pedal torque required. This is useful when the rider can sustain higher force at lower cadence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Offline HTML built from the bicycle power-transmission modelling notes in <span class="math">gearbox.md</span>.</p>
+  </footer>
+</body>
+</html>
